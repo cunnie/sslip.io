@@ -215,7 +215,30 @@ runcmd:
       ) ENGINE = MergeTree()
       PARTITION BY toYYYYMM(timestamp)
       ORDER BY (timestamp, qname)"
-  - curl -L -o /tmp/dnscollector.tar.gz https://github.com/dmachard/DNS-collector/releases/download/v3.2.3/DNS-collector_3.2.3_linux_amd64.tar.gz
+  # answerip: the single IP sslip.io answers for an A/AAAA query, derived from qname with
+  # xip/xip.go's regexes (NameToA, NameToAAAA); NULL for other qtypes & for names without an
+  # embedded IP (e.g. customizations like ns.sslip.io). Blocklisted names record the embedded
+  # IP, not blocked.nip.io's. Not "responseip": DNS-collector fills that with response_address.
+  # ClickHouse's RE2 is leftmost-first, Go's ipv6RE is leftmost-longest (Longest()), so the
+  # IPv6 alternatives are reordered longest-first; matched Go on 2M distinct qnames.
+  # MATERIALIZED: computed on insert, omitted from "SELECT *". "IF NOT EXISTS": the disk may be
+  # preserved
+  - |
+    clickhouse-client --multiquery <<'SQL'
+    ALTER TABLE records ADD COLUMN IF NOT EXISTS answerip Nullable(IPv6) MATERIALIZED multiIf(
+      qtype = 'A' AND match(qname, '(^|[.-])(((25[0-5]|(2[0-4]|1\\d|[1-9])?\\d)\\-){3}(25[0-5]|(2[0-4]|1\\d|[1-9])?\\d))($|[.-])'),
+        toIPv6OrNull(replaceAll(regexpExtract(qname, '(^|[.-])(((25[0-5]|(2[0-4]|1\\d|[1-9])?\\d)\\-){3}(25[0-5]|(2[0-4]|1\\d|[1-9])?\\d))($|[.-])', 2), '-', '.')),
+      qtype = 'A' AND match(qname, '(^|[.-])(((25[0-5]|(2[0-4]|1\\d|[1-9])?\\d)\\.){3}(25[0-5]|(2[0-4]|1\\d|[1-9])?\\d))($|[.-])'),
+        toIPv6OrNull(regexpExtract(qname, '(^|[.-])(((25[0-5]|(2[0-4]|1\\d|[1-9])?\\d)\\.){3}(25[0-5]|(2[0-4]|1\\d|[1-9])?\\d))($|[.-])', 2)),
+      qtype = 'A' AND match(qname, '(^|[.-])([[:xdigit:]]{8})($|[.-])'),
+        toIPv6OrNull(IPv4NumToString(reinterpretAsUInt32(reverse(unhex(regexpExtract(qname, '(^|[.-])([[:xdigit:]]{8})($|[.-])', 2)))))),
+      qtype = 'AAAA' AND match(qname, '(^|[.-])(([[:xdigit:]]{1,4}-){7}[[:xdigit:]]{1,4}|([[:xdigit:]]{1,4}-){1,4}-((25[0-5]|(2[0-4]|1?\\d)?\\d)\\.){3}(25[0-5]|(2[0-4]|1?\\d)?\\d)|--(ffff(-0{1,4})?-)?((25[0-5]|(2[0-4]|1?\\d)?\\d)\\.){3}(25[0-5]|(2[0-4]|1?\\d)?\\d)|fe80-(-[[:xdigit:]]{0,4}){0,4}%[\\da-zA-Z]+|[[:xdigit:]]{1,4}-((-[[:xdigit:]]{1,4}){1,6})|([[:xdigit:]]{1,4}-){1,2}(-[[:xdigit:]]{1,4}){1,5}|([[:xdigit:]]{1,4}-){1,3}(-[[:xdigit:]]{1,4}){1,4}|([[:xdigit:]]{1,4}-){1,4}(-[[:xdigit:]]{1,4}){1,3}|([[:xdigit:]]{1,4}-){1,5}(-[[:xdigit:]]{1,4}){1,2}|([[:xdigit:]]{1,4}-){1,6}-[[:xdigit:]]{1,4}|([[:xdigit:]]{1,4}-){1,7}-|-((-[[:xdigit:]]{1,4}){1,7}|-))($|[.-])'),
+        toIPv6OrNull(replaceAll(regexpExtract(qname, '(^|[.-])(([[:xdigit:]]{1,4}-){7}[[:xdigit:]]{1,4}|([[:xdigit:]]{1,4}-){1,4}-((25[0-5]|(2[0-4]|1?\\d)?\\d)\\.){3}(25[0-5]|(2[0-4]|1?\\d)?\\d)|--(ffff(-0{1,4})?-)?((25[0-5]|(2[0-4]|1?\\d)?\\d)\\.){3}(25[0-5]|(2[0-4]|1?\\d)?\\d)|fe80-(-[[:xdigit:]]{0,4}){0,4}%[\\da-zA-Z]+|[[:xdigit:]]{1,4}-((-[[:xdigit:]]{1,4}){1,6})|([[:xdigit:]]{1,4}-){1,2}(-[[:xdigit:]]{1,4}){1,5}|([[:xdigit:]]{1,4}-){1,3}(-[[:xdigit:]]{1,4}){1,4}|([[:xdigit:]]{1,4}-){1,4}(-[[:xdigit:]]{1,4}){1,3}|([[:xdigit:]]{1,4}-){1,5}(-[[:xdigit:]]{1,4}){1,2}|([[:xdigit:]]{1,4}-){1,6}-[[:xdigit:]]{1,4}|([[:xdigit:]]{1,4}-){1,7}-|-((-[[:xdigit:]]{1,4}){1,7}|-))($|[.-])', 2), '-', ':')),
+      qtype = 'AAAA' AND match(qname, '(^|\\.)([[:xdigit:]]{32})($|\\.)'),
+        toIPv6OrNull(IPv6NumToString(toFixedString(unhex(regexpExtract(qname, '(^|\\.)([[:xdigit:]]{32})($|\\.)', 2)), 16))),
+      NULL)
+    SQL
+  - curl -L -o /tmp/dnscollector.tar.gz https://github.com/dmachard/DNS-collector/releases/download/v3.3.8/DNS-collector_3.3.8_linux_amd64.tar.gz
   - tar -xzf /tmp/dnscollector.tar.gz -C /usr/bin dnscollector
   - chmod +x /usr/bin/dnscollector
   # DB-IP publishes a new ASN Lite database monthly
