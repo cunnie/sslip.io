@@ -88,6 +88,11 @@ write_files:
             password: ""
             database: "default"
             table: "records"
+            # each INSERT is synchronous & takes ~60 ms regardless of size; the default
+            # buffer-size (100) caps throughput at ~1.6k rows/s, and dnscollector silently
+            # drops the rest. 50k rows ≈ a few seconds of traffic at ~20k qps
+            buffer-size: 50000
+            flush-interval: 5
           # fills as_number & as_owner; DB-IP's ASN Lite is GeoLite2-ASN-compatible (CC BY 4.0)
           transforms:
             geoip:
