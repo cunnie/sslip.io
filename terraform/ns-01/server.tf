@@ -20,8 +20,8 @@ resource "hcloud_floating_ip" "nameserver_ipv6" {
 
 resource "hcloud_server" "nameserver" {
   name        = "ns-01"
-  server_type = "cpx31"
-  image       = "fedora-44"
+  server_type = "cpx11"
+  image       = "fedora-45"
   location    = "hil"
   ssh_keys    = [data.hcloud_ssh_key.cunnie.id]
   user_data = templatefile("${path.module}/cloud-init.yaml", {
