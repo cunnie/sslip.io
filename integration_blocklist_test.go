@@ -134,7 +134,7 @@ var _ = Describe("a blocklist containing 127.0.0.1 and 2600::1", Ordered, func()
 			`TypeTXT _acme-challenge\.www\.--1\.127-0-0-1\.nip\.io\. \? nil, NS ns-00\.nip\.io\., ns-01\.nip\.io\., ns-ovh\.sslip\.io\.\n`),
 		Entry("an AAAA record of a name with a blocked IPv4 and an unblocked IPv6 is neither delegated nor redirected",
 			"_acme-challenge.www.--1.127-0-0-1.nip.io", "AAAA",
-			`\A_acme-challenge\.www\.--1\.127-0-0-1\.nip\.io\.\s+3600\s+IN\s+AAAA\s+::1\n\z`,
+			`\A_acme-challenge\.www\.--1\.127-0-0-1\.nip\.io\.\s+1800\s+IN\s+AAAA\s+::1\n\z`,
 			`TypeAAAA _acme-challenge\.www\.--1\.127-0-0-1\.nip\.io\. \? ::1\n`),
 	)
 })

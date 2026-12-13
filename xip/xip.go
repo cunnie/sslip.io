@@ -167,10 +167,10 @@ func NewXip(blocklistURL string, nameservers []string, addresses []string, deleg
 
 	// Download the blocklist
 	logmessages = append(logmessages, x.downloadBlockList(blocklistURL))
-	// re-download the blocklist every hour so I don't need to restart servers after updating blocklist
+	// re-download the blocklist every 30 minutes so I don't need to restart servers after updating blocklist
 	go func() {
 		for {
-			time.Sleep(1 * time.Hour)
+			time.Sleep(30 * time.Minute)
 			_ = x.downloadBlockList(blocklistURL) // uh-oh, I lose the log message.
 		}
 	}()
@@ -1180,7 +1180,7 @@ func (x *Xip) nameToAwithBlocklist(q dnsmessage.Question, response Response, log
 					Name:   q.Name,
 					Type:   dnsmessage.TypeA,
 					Class:  dnsmessage.ClassINET,
-					TTL:    3600, // 60 * 60 == 1 hour; short TTL in case we need to block them
+					TTL:    1800, // 60 * 30 == 30 minutes; short TTL in case we need to block them
 					Length: 0,
 				}, nameToA)
 				if err != nil {
@@ -1286,7 +1286,7 @@ func (x *Xip) nameToAAAAwithBlocklist(q dnsmessage.Question, response Response, 
 					Name:   q.Name,
 					Type:   dnsmessage.TypeAAAA,
 					Class:  dnsmessage.ClassINET,
-					TTL:    3600, // 60 * 60 == 1 hour; short TTL in case we need to block them
+					TTL:    1800, // 60 * 30 == 30 minutes; short TTL in case we need to block them
 					Length: 0,
 				}, nameToAAAA)
 				if err != nil {

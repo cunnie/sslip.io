@@ -74,7 +74,7 @@ func dnsAResponse() []byte {
 	_ = b.Question(dnsmessage.Question{Name: name, Type: dnsmessage.TypeA, Class: dnsmessage.ClassINET})
 	_ = b.StartAnswers()
 	_ = b.AResource(
-		dnsmessage.ResourceHeader{Name: name, Type: dnsmessage.TypeA, Class: dnsmessage.ClassINET, TTL: 3600},
+		dnsmessage.ResourceHeader{Name: name, Type: dnsmessage.TypeA, Class: dnsmessage.ClassINET, TTL: 1800},
 		dnsmessage.AResource{A: [4]byte{127, 0, 0, 1}},
 	)
 	_ = b.StartAuthorities()
@@ -91,7 +91,7 @@ func dnsAAAAResponse() []byte {
 	_ = b.Question(dnsmessage.Question{Name: name, Type: dnsmessage.TypeAAAA, Class: dnsmessage.ClassINET})
 	_ = b.StartAnswers()
 	_ = b.AAAAResource(
-		dnsmessage.ResourceHeader{Name: name, Type: dnsmessage.TypeAAAA, Class: dnsmessage.ClassINET, TTL: 3600},
+		dnsmessage.ResourceHeader{Name: name, Type: dnsmessage.TypeAAAA, Class: dnsmessage.ClassINET, TTL: 1800},
 		dnsmessage.AAAAResource{AAAA: [16]byte{0xfc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
 	)
 	_ = b.StartAuthorities()
