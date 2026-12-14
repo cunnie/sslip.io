@@ -218,7 +218,7 @@ runcmd:
         as_owner LowCardinality(String),
         suspicious_score Float64
       ) ENGINE = MergeTree()
-      PARTITION BY toYYYYMM(timestamp)
+      PARTITION BY toYYYYMMDD(timestamp)
       ORDER BY (timestamp, qname)"
   # answerip: the single IP sslip.io answers for an A/AAAA query, derived from qname with
   # xip/xip.go's regexes (NameToA, NameToAAAA); NULL for other qtypes & for names without an
@@ -243,7 +243,7 @@ runcmd:
         toIPv6OrNull(IPv6NumToString(toFixedString(unhex(regexpExtract(qname, '(^|\\.)([[:xdigit:]]{32})($|\\.)', 2)), 16))),
       NULL)
     SQL
-  - curl -L -o /tmp/dnscollector.tar.gz https://github.com/dmachard/DNS-collector/releases/download/v3.3.8/DNS-collector_3.3.8_linux_amd64.tar.gz
+  - curl -L -o /tmp/dnscollector.tar.gz https://github.com/dmachard/DNS-collector/releases/download/v3.3.9/DNS-collector_3.3.9_linux_amd64.tar.gz
   - tar -xzf /tmp/dnscollector.tar.gz -C /usr/bin dnscollector
   - chmod +x /usr/bin/dnscollector
   # DB-IP publishes a new ASN Lite database monthly

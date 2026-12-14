@@ -50,11 +50,11 @@ resource "proxmox_virtual_environment_vm" "dnstap" {
   }
 
   # 421GB == 1.56G records ("count(*)")
-  # 1 TiB data disk on local-zfs (guest sees /dev/sdc)
+  # 2 TiB data disk on local-zfs (guest sees /dev/sdc)
   disk {
     datastore_id = "local-zfs"
     interface    = "scsi1"
-    size         = 1024 # Size in GiB
+    size         = 2048 # Size in GiB
   }
 
   # Clone from template
