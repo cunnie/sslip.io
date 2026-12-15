@@ -102,7 +102,7 @@ var (
 	SOA = dnsmessage.SOAResource{
 		NS:     dnsmessage.MustNewName("ns-01.nip.io."),
 		MBox:   mbox,
-		Serial: 20261108,
+		Serial: 20261201,
 		// cribbed the Refresh/Retry from google.com. & cloudflare.com
 		Refresh: 900,
 		Retry:   900,
