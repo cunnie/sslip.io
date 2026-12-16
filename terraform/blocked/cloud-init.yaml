@@ -7,6 +7,7 @@ package_upgrade: true
 
 packages:
   - "@development-tools"
+  - autojump
   - bind-utils
   - btop
   - bzip2
@@ -35,6 +36,8 @@ packages:
   - tmux
   - tree
   - unzip
+  - zsh
+  - zsh-autosuggestions
   - zstd
 
 users:
@@ -42,11 +45,24 @@ users:
     gecos: Brian Cunnie
     sudo: ["ALL=(ALL) NOPASSWD:ALL"]
     groups: wheel
-    shell: /bin/bash
+    shell: /usr/bin/zsh
     ssh_authorized_keys:
       - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIWiAzxc4uovfaphO0QVC2w00YmzrogUpjAzvuqaQ9tD
 
 write_files:
+  - path: /tmp/cunnie-zshrc
+    permissions: "0644"
+    content: |
+      # zsh-autosuggestions setup
+      source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+      # autojump setup
+      source /usr/share/autojump/autojump.zsh
+      HISTSIZE=50000
+      SAVEHIST=50000
+      setopt SHARE_HISTORY
+      setopt HIST_IGNORE_DUPS
+      setopt HIST_IGNORE_SPACE
+
   # disable selinux to avoid 403 forbidden on the nginx webserver
   - path: /etc/selinux/config
     permissions: "0644"
@@ -282,6 +298,9 @@ write_files:
       chmod 750 /var/log/nginx
 
 runcmd:
+  - curl -fsSL https://raw.githubusercontent.com/wting/autojump/refs/heads/master/bin/autojump.zsh -o /usr/share/autojump/autojump.zsh
+  - cp /tmp/cunnie-zshrc /home/cunnie/.zshrc
+  - chown cunnie:cunnie /home/cunnie/.zshrc
   # /etc/selinux/config (written above) only takes effect on next boot;
   # disable enforcement now too, so certbot's webroot challenge isn't
   # 403'd by SELinux before the end-of-run reboot picks up the config file.

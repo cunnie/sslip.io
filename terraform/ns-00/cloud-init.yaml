@@ -7,6 +7,7 @@ package_upgrade: true
 
 packages:
   - "@development-tools"
+  - autojump
   - bind-utils
   - btop
   - bzip2
@@ -33,6 +34,8 @@ packages:
   - tmux
   - tree
   - unzip
+  - zsh
+  - zsh-autosuggestions
   - zstd
 
 users:
@@ -40,12 +43,25 @@ users:
     gecos: Brian Cunnie
     sudo: ["ALL=(ALL) NOPASSWD:ALL"]
     groups: wheel
-    shell: /bin/bash
+    shell: /usr/bin/zsh
     ssh_authorized_keys:
       - ssh-ed25519
         AAAAC3NzaC1lZDI1NTE5AAAAIKoPHfGEM2RMBpcW2ZzKUmTNbweJbzfz6Y/EZ+WXJDVz
 
 write_files:
+  - path: /tmp/cunnie-zshrc
+    permissions: "0644"
+    content: |
+      # zsh-autosuggestions setup
+      source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+      # autojump setup
+      source /usr/share/autojump/autojump.zsh
+      HISTSIZE=50000
+      SAVEHIST=50000
+      setopt SHARE_HISTORY
+      setopt HIST_IGNORE_DUPS
+      setopt HIST_IGNORE_SPACE
+
   - path: /etc/systemd/system/sslip.io-dns.service
     content: |
       [Unit]
@@ -121,6 +137,9 @@ write_files:
     permissions: "0644"
 
 runcmd:
+  - curl -fsSL https://raw.githubusercontent.com/wting/autojump/refs/heads/master/bin/autojump.zsh -o /usr/share/autojump/autojump.zsh
+  - cp /tmp/cunnie-zshrc /home/cunnie/.zshrc
+  - chown cunnie:cunnie /home/cunnie/.zshrc
   # reserved IPv6 won't work until I manually add it to eth0:
   - nmcli connection modify "cloud-init ens3" +ipv6.addresses "2400:6180:0:d2:0:2:e3e7:0/64"
   - curl -L -o /usr/bin/sslip.io-dns-server https://github.com/cunnie/sslip.io/releases/download/6.2.0/sslip.io-dns-server-linux-amd64

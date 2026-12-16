@@ -33,6 +33,11 @@ write_files:
       source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
       # autojump setup
       source /usr/share/autojump/autojump.zsh
+      HISTSIZE=50000
+      SAVEHIST=50000
+      setopt SHARE_HISTORY
+      setopt HIST_IGNORE_DUPS
+      setopt HIST_IGNORE_SPACE
     permissions: "0644"
   - path: /etc/sysconfig/nftables.conf
     content: |
