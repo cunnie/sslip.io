@@ -33,13 +33,6 @@ The Digital Ocean Terraform is a dumpster fire:
 - I've had to manually assign & unassign the reserved IPs from the instances; Terraform doesn't always assign/unassign properly (TODO: next time wait for apply to finish)
 - On the positive side, Terraform won't ever delete the reserved IPs, which is good because they're hard to change (requires code change and registrar change)
 
-```bash
-sudo dnf upgrade --refresh
-sudo reboot
-sudo dnf system-upgrade download --releasever=44
-sudo dnf system-upgrade reboot
-```
-
 ## To Delete
 
 ```bash
