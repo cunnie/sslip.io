@@ -114,6 +114,7 @@ write_files:
         -mx=sslip.io=10,mail.protonmail.ch. \
         -mx=sslip.io=20,mailsec.protonmail.ch. \
         "-txt=nip.io=protonmail-verification=19b0837cc4d9daa1f49980071da231b00e90b313" \
+        "-txt=nip.io=google-site-verification=_rU9xxYDxt3lM3PlF5-i5QLdP9TTHM5mghv41nH67AY" \
         "-txt=nip.io=v=spf1 include:_spf.protonmail.ch mx -all" \
         "-txt=_github-pages-challenge-cunnie.nip.io=d171e62a74270f9c2be3aa402c8aa5" \
         "-txt=sslip.io=protonmail-verification=ce0ca3f5010aa7a2cf8bcc693778338ffde73e26" \
