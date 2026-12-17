@@ -156,7 +156,7 @@ runcmd:
   - curl -fsSL https://raw.githubusercontent.com/wting/autojump/refs/heads/master/bin/autojump.zsh -o /usr/share/autojump/autojump.zsh
   - cp /tmp/cunnie-zshrc /home/cunnie/.zshrc
   - chown cunnie:cunnie /home/cunnie/.zshrc
-  - curl -L -o /usr/bin/sslip.io-dns-server https://github.com/cunnie/sslip.io/releases/download/6.2.0/sslip.io-dns-server-linux-amd64
+  - curl -L -o /usr/bin/sslip.io-dns-server https://github.com/cunnie/sslip.io/releases/download/6.2.1/sslip.io-dns-server-linux-amd64
   - chmod +x /usr/bin/sslip.io-dns-server
   - systemctl daemon-reload
   - systemctl enable floating-ips.service

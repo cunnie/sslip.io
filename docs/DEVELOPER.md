@@ -4,16 +4,14 @@ These instructions are meant primarily for me when deploying a new release;
 they might not make sense unless you're on my workstation.
 
 ```bash
-export OLD_VERSION=6.1.1
-export VERSION=6.2.0
+export OLD_VERSION=6.2.0
+export VERSION=6.2.1
 cd ~/workspace/sslip.io
 git pull -r --autostash
 # update the hard-coded version numbers
 sed -i '' "s/$OLD_VERSION/$VERSION/g" \
   bin/make_all \
   spec/spec_suite_test.go \
-  k8s/document_root_nip.io/experimental.html \
-  k8s/document_root_nip.io/index.html \
   Docker/sslip.io-dns-server/Dockerfile \
   terraform/ns-00/cloud-init.yaml \
   terraform/ns-01/cloud-init.yaml \
@@ -21,11 +19,13 @@ sed -i '' "s/$OLD_VERSION/$VERSION/g" \
 ```
 
 ```bash
-pushd ~/bin
+pushd ../nip.io
+sed -i '' "s/$OLD_VERSION/$VERSION/g" \
+  experimental.html
 sed -i '' "s~/$OLD_VERSION/~/$VERSION/~g" \
-  ~/bin/install_common.sh
+  index.html
 git add -p
-git ci -m"Update sslip.io DNS server $OLD_VERSION → $VERSION"
+git ci -m"Update nip.io website $OLD_VERSION → $VERSION"
 git push
 popd
 ```
@@ -82,7 +82,7 @@ Test from another window:
 
 ```bash
 DNS_SERVER_IP=127.0.0.1
-VERSION=6.2.0
+VERSION=6.2.1
 PORT=5333
 # quick sanity test
 ( dig +short 127.0.0.1.example.com @$DNS_SERVER_IP -p $PORT
@@ -131,7 +131,7 @@ Review the output then close the second window. Stop the server in the
 original window. Commit our changes:
 
 ```bash
-GIT_MESSAGE="$VERSION: \`-dnstap\` logs all queries"
+GIT_MESSAGE="$VERSION: block takedowns twice as quickly"
 git add -p
 git ci -vm"$GIT_MESSAGE"
 git tag $VERSION
