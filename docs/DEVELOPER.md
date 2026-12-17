@@ -213,13 +213,9 @@ Trigger a new workflow to publish the Docker image: <https://github.com/cunnie/s
 Update the webservers' HTML with new versions:
 
 ```bash
-ssh nono.io
-cd /www/sslip.io/
-git pull -r
-exit
 BLOCKED_HOST=blocked
-ssh $BLOCKED_HOST sudo curl -L -o /var/www/sslip.io/index.html https://raw.githubusercontent.com/cunnie/sslip.io/main/k8s/document_root_nip.io/index.html
-ssh $BLOCKED_HOST sudo curl -L -o /var/www/sslip.io/experimental.html https://raw.githubusercontent.com/cunnie/sslip.io/main/k8s/document_root_nip.io/experimental.html
+ssh $BLOCKED_HOST sudo curl -L -o /var/www/sslip.io/index.html https://raw.githubusercontent.com/cunnie/nip.io/main/index.html
+ssh $BLOCKED_HOST sudo curl -L -o /var/www/sslip.io/experimental.html https://raw.githubusercontent.com/cunnie/nip.io/main/experimental.html
 ssh $BLOCKED_HOST sudo curl -L -o /var/www/blocked/index.html https://raw.githubusercontent.com/cunnie/sslip.io/main/k8s/document_root_nip.io/blocked.html
 ```
 
