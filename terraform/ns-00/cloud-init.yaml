@@ -110,15 +110,16 @@ write_files:
         -a=ns-ovh.sslip.io=51.75.53.19 \
         -aaaa=ns-ovh.sslip.io=2001:41d0:602:2313::1 \
         -mx=nip.io=1,smtp.google.com. \
-        -mx=sslip.io=10,mail.protonmail.ch. \
-        -mx=sslip.io=20,mailsec.protonmail.ch. \
+        -mx=sslip.io=1,smtp.google.com. \
         "-txt=nip.io=protonmail-verification=19b0837cc4d9daa1f49980071da231b00e90b313" \
         "-txt=nip.io=google-site-verification=_rU9xxYDxt3lM3PlF5-i5QLdP9TTHM5mghv41nH67AY" \
         "-txt=nip.io=v=spf1 include:_spf.google.com include:_spf.protonmail.ch mx -all" \
         "-txt=_github-pages-challenge-cunnie.nip.io=d171e62a74270f9c2be3aa402c8aa5" \
         "-txt=google._domainkey.nip.io=v=DKIM1;k=rsa;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0oVoc7ONG1ZTm7+9GYjiAAXPYG1mn+Z5ts7SYoUBFo1/WAAhIqnnEGjzJOSEA95YcxEFVoMo7BPf0/PKX2MyBX0TkhRn8O5SPqgFTvwF2+lQuQdQW1roQT8EMlKYmKkmGBab/B24Kr/N001Ez6JUGteljsNb5UiK6nltokh7y/SqMXOQwHaGrTZDNHT5YSrZJaV1tgNTHKkvICrpBI5KVkeEFpgoD/kznECG5dz4N2ogZWTFAInOmba1hGUIUGRXPM3yttRzcFxNS5Yh6VZoOYEMILMD1SzIruG4PyPX3QgM833BK6SDAwo2vNrre3Sr/DM6PIKaOhCuNw7bFyTCKwIDAQAB" \
+        "-txt=google._domainkey.sslip.io=v=DKIM1;k=rsa;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArPfOvB1VlfOn3W7IeGbCVtKaTC4nlX4jrMKopUEpkaOS+ds3GMi7+rqzlo8Dt9QnJIgFFhPAUPAziyo5QDAh/8PENoqzWBve+oJtyrFwToRPA18aAZvU6p5GFKosXwwbQKu8Hgk3Ik40CgaBYz2jw3DLTXLfsSc0VATbNJW3bheb8tc/RWbgrkZHqSD9qZq8ZK1sDYEBvi3Ke3jK06Mxus2+6ezKdYS3bnox87Mi4NgTeVqmKBXEiw5rx/0WwT2KxmKDFj2I2yvmlzPv6ZrsEhhmSh2QV7urv+poItAXN0iCuBQGqlkIfFFhOYWV/1w41QOweQnCi5FLAxGkCCNznwIDAQAB" \
         "-txt=sslip.io=protonmail-verification=ce0ca3f5010aa7a2cf8bcc693778338ffde73e26" \
-        "-txt=sslip.io=v=spf1 include:_spf.protonmail.ch mx -all" \
+        "-txt=sslip.io=google-site-verification=LRGQmXQyPmYGjrNbHUH1dxOhbGrHfavSfsIQW6E-53Y" \
+        "-txt=sslip.io=v=spf1 include:_spf.google.com include:_spf.protonmail.ch mx -all" \
         "-txt=_dmarc.nip.io=v=DMARC1; p=reject" \
         "-txt=_dmarc.sslip.io=v=DMARC1; p=reject" \
         -cname=www.nip.io=cunnie.github.io. \
