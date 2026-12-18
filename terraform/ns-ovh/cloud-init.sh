@@ -85,14 +85,14 @@ ExecStart=/usr/bin/sslip.io-dns-server \
   -aaaa=ns-01.nip.io=2a01:4ff:1f2:10d:: \
   -a=ns-ovh.sslip.io=51.75.53.19 \
   -aaaa=ns-ovh.sslip.io=2001:41d0:602:2313::1 \
-  -mx=nip.io=10,mail.protonmail.ch. \
-  -mx=nip.io=20,mailsec.protonmail.ch. \
+  -mx=nip.io=1,smtp.google.com. \
   -mx=sslip.io=10,mail.protonmail.ch. \
   -mx=sslip.io=20,mailsec.protonmail.ch. \
   "-txt=nip.io=protonmail-verification=19b0837cc4d9daa1f49980071da231b00e90b313" \
   "-txt=nip.io=google-site-verification=_rU9xxYDxt3lM3PlF5-i5QLdP9TTHM5mghv41nH67AY" \
-  "-txt=nip.io=v=spf1 include:_spf.protonmail.ch mx -all" \
+  "-txt=nip.io=v=spf1 include:_spf.google.com include:_spf.protonmail.ch mx -all" \
   "-txt=_github-pages-challenge-cunnie.nip.io=d171e62a74270f9c2be3aa402c8aa5" \
+  "-txt=google._domainkey.nip.io=v=DKIM1;k=rsa;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0oVoc7ONG1ZTm7+9GYjiAAXPYG1mn+Z5ts7SYoUBFo1/WAAhIqnnEGjzJOSEA95YcxEFVoMo7BPf0/PKX2MyBX0TkhRn8O5SPqgFTvwF2+lQuQdQW1roQT8EMlKYmKkmGBab/B24Kr/N001Ez6JUGteljsNb5UiK6nltokh7y/SqMXOQwHaGrTZDNHT5YSrZJaV1tgNTHKkvICrpBI5KVkeEFpgoD/kznECG5dz4N2ogZWTFAInOmba1hGUIUGRXPM3yttRzcFxNS5Yh6VZoOYEMILMD1SzIruG4PyPX3QgM833BK6SDAwo2vNrre3Sr/DM6PIKaOhCuNw7bFyTCKwIDAQAB" \
   "-txt=sslip.io=protonmail-verification=ce0ca3f5010aa7a2cf8bcc693778338ffde73e26" \
   "-txt=sslip.io=v=spf1 include:_spf.protonmail.ch mx -all" \
   "-txt=_dmarc.nip.io=v=DMARC1; p=reject" \
