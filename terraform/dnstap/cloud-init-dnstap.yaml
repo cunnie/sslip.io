@@ -147,7 +147,7 @@ users:
     passwd: $y$j9T$4zoCOdI.4FH44kvX0/ICE.$.T.49R0ucCTvwMbpRIVQJK0GkSN7rMpQ3psAMQUFqM5
     lock_passwd: false
     ssh_authorized_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIWiAzxc4uovfaphO0QVC2w00YmzrogUpjAzvuqaQ9tD cunnie@nono.io
+      - ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBKGJ+dpVOpA+30nP62i38xO7/5zV7Tez57dLX9YTeq5USW5CNVrvqcVlTU+iLib4j6wVo+tIXPva7vSDI4qdBbsZq+n4vGL+Gykq8CBf5OTBg4basvP8v1za755Yt+Uqeg== cunnie@nono.io
 
 runcmd:
   # Disable SELinux: it confines Caddy to httpd_t, which can't bind the admin
@@ -254,7 +254,7 @@ runcmd:
   # DB-IP publishes a new ASN Lite database monthly
   - mkdir -p /usr/share/GeoIP
   - curl -fsSL https://download.db-ip.com/free/dbip-asn-lite-$(date +%Y-%m).mmdb.gz |
-      gunzip > /usr/share/GeoIP/dbip-asn-lite.mmdb
+    gunzip > /usr/share/GeoIP/dbip-asn-lite.mmdb
   - /usr/bin/dnscollector -test-config -config /etc/dnscollector/config.yml
   - systemctl daemon-reload
   - systemctl enable dnscollector.service

@@ -47,7 +47,7 @@ users:
     groups: wheel
     shell: /usr/bin/zsh
     ssh_authorized_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIWiAzxc4uovfaphO0QVC2w00YmzrogUpjAzvuqaQ9tD
+      - ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBKGJ+dpVOpA+30nP62i38xO7/5zV7Tez57dLX9YTeq5USW5CNVrvqcVlTU+iLib4j6wVo+tIXPva7vSDI4qdBbsZq+n4vGL+Gykq8CBf5OTBg4basvP8v1za755Yt+Uqeg==
 
 write_files:
   - path: /tmp/cunnie-zshrc
