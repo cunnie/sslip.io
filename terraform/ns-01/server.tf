@@ -20,7 +20,7 @@ resource "hcloud_floating_ip" "nameserver_ipv6" {
 
 resource "hcloud_server" "nameserver" {
   name        = "ns-01"
-  server_type = "cpx11"
+  server_type = "cpx21"
   image       = "fedora-45"
   location    = "hil"
   ssh_keys    = [data.hcloud_ssh_key.cunnie.id]
